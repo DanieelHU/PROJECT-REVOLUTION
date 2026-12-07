@@ -1,7 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
-const connectionString = "postgresql://postgres:postgres@localhost:5432/esport_hub?schema=public";
+const connectionString = "postgresql://postgres:postgres@localhost:5432/project_revolution?schema=public";
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
