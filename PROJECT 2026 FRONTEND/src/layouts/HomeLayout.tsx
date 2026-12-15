@@ -63,12 +63,12 @@ const HomeLayout = () => {
           </div>
           <Link
             to="/"
-            className="text-xl font-black tracking-wider flex items-center gap-2.5"
+            className="text-base sm:text-xl font-black tracking-wider flex items-center gap-1.5 sm:gap-2.5 shrink-0"
           >
             <img
               src={headshotLogo}
               alt="Head2Head Logo"
-              className="w-8 h-8 object-contain bg-primary/20 p-1 rounded-lg"
+              className="w-7 h-7 sm:w-8 sm:h-8 object-contain bg-primary/20 p-1 rounded-lg"
             />
             <span className="text-primary">HEAD</span>
             <span>2</span>
@@ -111,7 +111,7 @@ const HomeLayout = () => {
         <div className="navbar-end gap-2 sm:gap-3">
           {user ? (
             <>
-              <div className="badge badge-outline badge-primary font-bold py-3 px-3 gap-1.5">
+              <div className="badge badge-outline badge-primary font-bold py-3 px-2.5 sm:px-3 gap-1.5 hidden sm:inline-flex shrink-0">
                 <span>🪙</span>
                 <span>{user.coins.toLocaleString("hu-HU")} V-Coin</span>
               </div>
@@ -184,6 +184,18 @@ const HomeLayout = () => {
 
                   <div className="divider my-0"></div>
 
+                    {/* Csak kisképernyőn látszik a profil menüben, nagyobb képernyőn rejtve */}
+                  <div className="inline-flex items-center gap-2 rounded-full border border-base-content/25 bg-base-300/70 px-3.5 py-1.5 text-sm font-extrabold text-base-content shadow-sm shrink-0">
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-xs font-black text-amber-950">
+                      🪙
+                    </span>
+                    <span className="tracking-wide">
+                      {user.coins.toLocaleString("hu-HU")} V-Coin
+                    </span>
+                  </div>
+
+                  <div className="divider my-0 sm:hidden"></div>
+
                   {/* Nem kattintható, éles szövegszínű témaváltó sor */}
                   <div className="px-3 py-1.5 flex items-center justify-between text-base-content">
                     <span className="text-xs font-medium">Téma váltása:</span>
@@ -191,11 +203,13 @@ const HomeLayout = () => {
                   </div>
 
                   <div className="divider my-0"></div>
+                  
                   <li>
                     <button className="text-error">Kijelentkezés</button>
                   </li>
                 </ul>
               </div>
+              
             </>
           ) : (
             <div className="flex items-center gap-2">
